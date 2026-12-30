@@ -248,7 +248,23 @@ function renderBreadcrumbs() {
 function setActiveNav() {
   document.querySelectorAll("[data-view]").forEach(button =>
     button.classList.toggle("active", button.dataset.view === currentView)
-  );
+  ); 
+
+      const truncated =
+      xml.getElementsByTagName("IsTruncated")[0]?.textContent === "true";
+
+    token = truncated
+      ? (xml.getElementsByTagName("NextContinuationToken")[0]?.textContent || "")
+      : "";
+
+    if (truncated && !token) {
+      throw new Error("S3 pagination token missing");
+    }
+
+  } while (token);
+
+  return found;
+}
 }
 function render() {
   renderBreadcrumbs();
